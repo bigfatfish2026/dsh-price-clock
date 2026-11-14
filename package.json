@@ -1,6 +1,6 @@
 {
   "name": "dsh-price-clock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek 峰谷价时段与中国法定节假日判据：price_clock 工具 + 纯函数导出，给 dsh-memory 的贵时段推迟当唯一判据",
   "type": "module",
   "main": "lib/index.js",

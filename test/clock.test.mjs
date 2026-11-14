@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { isCheapNow, nowSnapshot } from '../lib/clock.js';
 
 const CLOCK = fileURLToPath(new URL('../lib/clock.js', import.meta.url));
+const CLI = fileURLToPath(new URL('../lib/cli.mjs', import.meta.url));
 
 const snap = (at, cfg) => nowSnapshot(at, cfg);
 
@@ -153,4 +154,20 @@ test('数据文件缺失或损坏：不抛，标表外', () => {
   assert.match(s2.tableNote, /文件缺失/);
 
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('CLI：给 shell 用的 PEAK / OFFPEAK，参数坏了退出码 2', () => {
+  const run = (args) => execFileSync(process.execPath, [CLI, ...args], { encoding: 'utf8' }).trim();
+  assert.equal(run(['--at', '2026-11-10T03:00']), 'OFFPEAK');
+  assert.equal(run(['--at', '2026-11-10T10:00']), 'PEAK');
+  assert.equal(run(['--at', '2026-02-17T10:00']), 'OFFPEAK', '春节要判半价，旧脚本这里是错的');
+
+  const json = JSON.parse(run(['--at', '2026-11-10T03:00', '--json']));
+  assert.equal(json.isCheap, true);
+  assert.equal(json.nextSwitchAt, '2026-11-10T09:00:00+08:00');
+
+  assert.throws(
+    () => execFileSync(process.execPath, [CLI, '--at', '不是时间'], { encoding: 'utf8', stdio: 'pipe' }),
+    (err) => err.status === 2,
+  );
 });

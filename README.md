@@ -3,7 +3,9 @@
 判断「此刻是不是 DeepSeek 的半价时段」——北京时区，含中国法定节假日与调休。
 
 给 DSH 用：注册 `price_clock` 工具，同时导出纯函数给别的插件 import。
-dsh-memory 的「贵时段不补跑」门拿它当唯一判据。
+**全机唯一一份峰谷判据**：dsh-memory 的「贵时段不补跑」门、dsh-ego 的 `isPeak`、
+dsh-runtime-facts 的动态上下文、`fatfish/price-check.sh`、`fatfish/bili-notify` 都指向这里，
+别在别处再抄一份规则或节假日表。
 
 ## 现行规则（2026-11-14 核对）
 
@@ -59,6 +61,16 @@ console.log(s.priceTier, s.nextSwitchAt, s.tableNote);
 `isMakeupWorkday`、`isWeekend`、`isCheap`、`priceTier`、`cheapWindow`、`nextSwitchAt`、`nextSwitchIn`，
 补充 `isPeak`、`dayKind`、`dayReason`、`tableCovered`、`tableNote`、`dataVersion`、`dataYears`、`multiplier`。
 
+命令行（给 shell / systemd 用）：
+
+```bash
+node lib/cli.mjs                                  # 现在 → PEAK / OFFPEAK
+node lib/cli.mjs --at 2026-11-10T03:00            # 指定时刻
+node lib/cli.mjs --at 2026-11-10T03:00 --json     # 整份快照
+```
+
+参数看不懂退出码 2，不静默给错档位。
+
 ## 配置
 
 ```yml
@@ -78,7 +90,9 @@ console.log(s.priceTier, s.nextSwitchAt, s.tableNote);
 ## 数据
 
 `data/holidays.json` 覆盖 2025、2026 两年：放假 61 天、调休上班 11 天。
-来源是国务院《关于 2026 年部分节假日安排的通知》与 holiday-cn 的结构化数据。
+它是**本机离线副本**，真源只有一个：国务院《关于 2026 年部分节假日安排的通知》
+（2025-11-04 发布，<https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm>），
+结构化数据经 holiday-cn 转写。每年加表用 `scripts/sync-holidays.mjs`，别手抄第二份。
 
 表外年份（比如 2027）不报错：`tableCovered=false`、`tableNote` 写「表外日期，按普通工作日处理」。
 每年更新流程见 [AGENTS.md](./AGENTS.md)。
@@ -86,7 +100,7 @@ console.log(s.priceTier, s.nextSwitchAt, s.tableNote);
 ## 测试
 
 ```bash
-npm test     # 9 个 test
+npm test     # 10 个 test
 ```
 
-覆盖：春节、调休上班日、夜间、午休、四个高峰边界、表外日期、TZ=UTC、跨年跨月、数据缺失。
+覆盖：春节、调休上班日、夜间、午休、四个高峰边界、表外日期、TZ=UTC、跨年跨月、数据缺失、CLI。
