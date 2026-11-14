@@ -1,0 +1,14 @@
+# dsh-price-clock — 峰谷价与节假日判据
+# 规则：高峰 周一至周五（不含法定节假日）09:00-12:00、14:00-18:00，其余全半价。
+# 节假日表在插件自己的 data/holidays.json，换年份只改表、不改代码。
+- insert:
+    - id: dsh-price-clock
+      name: 'dsh-price-clock'
+      config:
+        enabled: true
+        holidayMode: official
+        peakWindows:
+          - '09:00-12:00'
+          - '14:00-18:00'
+        cheapWindows: []
+        cheapMultiplier: 0.5

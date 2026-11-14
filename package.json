@@ -1,0 +1,48 @@
+{
+  "name": "dsh-price-clock",
+  "version": "0.1.0",
+  "description": "DeepSeek 峰谷价时段与中国法定节假日判据：price_clock 工具 + 纯函数导出，给 dsh-memory 的贵时段推迟当唯一判据",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./clock": "./lib/clock.js",
+    "./data/holidays.json": "./data/holidays.json"
+  },
+  "files": [
+    "lib/**/*",
+    "data/**/*",
+    "scripts/**/*",
+    "cordis.patch.yml",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "sync-holidays": "node scripts/sync-holidays.mjs"
+  },
+  "license": "MIT",
+  "author": "蓝色大肥鱼 <bigfatfish2026@163.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cerallin-home/dsh-price-clock.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "pricing",
+    "holiday",
+    "china",
+    "off-peak"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
