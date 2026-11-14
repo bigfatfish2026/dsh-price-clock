@@ -11,4 +11,9 @@
           - '09:00-12:00'
           - '14:00-18:00'
         cheapWindows: []
+        # 2026-11-14：档位名跟 CLI 和主人交代的口径对齐——工具输出直接写 PEAK / OFFPEAK，
+        # 别再让主会话在 peak / off-peak / 高峰 之间换算。改这里要重启 dsh 才生效。
+        tierNames:
+          peak: 'PEAK'
+          cheap: 'OFFPEAK'
         cheapMultiplier: 0.5
