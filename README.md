@@ -49,8 +49,8 @@ price_clock({ at: "2026-11-10T03:00:00+08:00" })  # 指定时刻
 
 ```js
 import { isCheapNow, nowSnapshot } from 'dsh-price-clock/clock';
-// 或者绝对路径：
-// import { isCheapNow } from '~/fatfish/plugins/dsh-price-clock/lib/clock.js';
+// 在本仓里直接跑时用相对路径：
+// import { isCheapNow } from './lib/clock.js';
 
 if (!isCheapNow()) return;            // 贵时段不补跑
 const s = nowSnapshot();

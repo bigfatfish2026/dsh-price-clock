@@ -27,7 +27,8 @@
 `lib/index.js` 是插件入口（cordis），`lib/clock.js` 是纯函数本体，不 import 任何 dsh 包。
 
 ```js
-import { nowSnapshot, isCheapNow } from '~/fatfish/plugins/dsh-price-clock/lib/clock.js';
+import { nowSnapshot, isCheapNow } from 'dsh-price-clock/clock';
+// 在本仓里直接跑时用相对路径：'./lib/clock.js'
 ```
 
 - `isCheapNow(now?)` → `boolean`
